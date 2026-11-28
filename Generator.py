@@ -3,16 +3,7 @@ import random
 import math
 
 password = ""
-
-while True:
-    try:
-        length = int(input("How long do you want your password? "))
-        if length > 0:
-            break
-    except:
-        TypeError
-
-
+char_pool = 0
 lowercase = ["a","b","c","d","e","f","g","h","i","j","k","l","m",
              "n","o","p","q","r","s","t","u","v","w","x","y","z"]
 
@@ -26,6 +17,41 @@ symbols = ["!","\"","#","$","%","&","'","(",")","*","+",",","-",".","/",
 
 
 
+def make_password(length, all_lists, use_dashes):
+    characters = []
+
+    for i in range(length):
+        chosen_list = secrets.choice(all_lists)
+        characters.append(secrets.choice(chosen_list))
+
+    scrambled = []
+
+    while characters:
+        pick = secrets.choice(characters)
+        scrambled.append(pick)
+        characters.remove(pick)
+
+    password = "".join(scrambled)
+
+    if use_dashes:
+        chunks = [password[i:i+6] for i in range(0, len(password), 6)]
+        password = "-".join(chunks)
+
+    return password
+
+
+
+while True: #length
+    try:
+        length = int(input("How long do you want your password? "))
+        if length > 0:
+            break
+    except:
+        TypeError
+
+
+#//////////////////////////////////////////////////////////////////////////////
+#Lists used
 
 available = {
     "lowercase": lowercase,
@@ -47,30 +73,8 @@ while True:
     print("Pick at least one list.")
 
 
-
-characters = []
-
-
-for i in range(length):
-    chosen_list = secrets.choice(all_lists)   
-    characters.append(secrets.choice(chosen_list))  
-
-#21print(characters)
-
-scrambled = []
-
-while characters:
-    pick = secrets.choice(characters)
-    scrambled.append(pick)
-    characters.remove(pick)
-
-#print(scrambled)
-
-password = "".join(scrambled)  
-
-#print(password)
-
-chunks = []
+#////////////////////////////////////////////////////////////////////////////////
+#add Dash?
 
 while True:
     answer = input("Add a dash every 6 characters? (y/n) ").strip().lower()
@@ -78,17 +82,14 @@ while True:
         break
     print("Please type y or n.")
 
-if answer in ("y", "yes"):
-    chunks = [password[i:i+6] for i in range(0, len(password), 6)]
-    password = "-".join(chunks)
-
-
-print(password)
+use_dashes = answer in ("y", "yes")
 
 
 
+#////////////////////////////////////////////////////////////////////////////////
+    
 
-char_pool = 0
+#Strengh
 for chars in all_lists:
     char_pool += len(chars)
 
@@ -97,20 +98,29 @@ L_Term = length
 
 bits = R_Term*L_Term  # bits = logbase2(R)*L -- where R is chariter pool, and L in lengh
 
-stregh = ""
+strength = ""
 
 if bits <= 40:
-    stregh = "weak"
+    strength = "weak"
 elif bits > 40 and bits <= 80:
-    stregh = "normal"
+    strength = "normal"
 elif bits > 80 and bits <= 100:
-    stregh = "stong"
+    strength = "strong"
 else:
-    stregh = "very-stong"
+    strength = "very-strong"
 
+#//////////////////////////////////////////////////////////////////////////////////////////////
+print(f"Your password is {strength}, about {round(bits)} bits.")
+while True:
+    print(f"Your Password Is: \n{make_password(length, all_lists, use_dashes)}")
+    while True:
+        command = input('Type "new" for another password or "quit" to exit: ').strip().lower()
+        if command in ("new", "quit"):
+            break
+        print('Please type "new" or "quit".')
 
-print(f"Your password is {stregh}, about {round(bits)} bits.")
-
+    if command == "quit":
+        break
 
 
 
