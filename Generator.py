@@ -22,7 +22,31 @@ digits = ["0","1","2","3","4","5","6","7","8","9"]
 
 symbols = ["!","\"","#","$","%","&","'","(",")","*","+",",","-",".","/",
            ":",";","<","=",">","?","@","[","\\","]","^","_","`","{","|","}","~"]
-all_lists = [lowercase, uppercase, digits, symbols]
+
+
+
+
+available = {
+    "lowercase": lowercase,
+    "uppercase": uppercase,
+    "digits": digits,
+    "symbols": symbols,
+}
+
+while True:
+    all_lists = []
+
+    for name, chars in available.items():
+        answer = input(f"Do you want {name}? (y/n) ").strip().lower()
+        if answer in ("y", "yes"):
+            all_lists.append(chars)
+
+    if all_lists:
+        break
+    print("Pick at least one list.")
+
+
+
 characters = []
 
 
@@ -45,12 +69,19 @@ password = "".join(scrambled)
 
 #print(password)
 
-
 chunks = []
-for i in range(0, len(password), 6):
-    chunks.append(password[i:i+6])
 
+while True:
+    answer = input("Add a dash every 6 characters? (y/n) ").strip().lower()
+    if answer in ("y", "yes", "n", "no"):
+        break
+    print("Please type y or n.")
 
-password = "-".join(chunks)
+if answer in ("y", "yes"):
+    chunks = [password[i:i+6] for i in range(0, len(password), 6)]
+    password = "-".join(chunks)
 
 print(password)
+
+    
+
