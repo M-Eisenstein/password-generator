@@ -1,11 +1,12 @@
 import secrets
 import random
+import math
 
 password = ""
 
 while True:
     try:
-        length = int(input("How long do you want you password?"))
+        length = int(input("How long do you want your password? "))
         if length > 0:
             break
     except:
@@ -81,7 +82,37 @@ if answer in ("y", "yes"):
     chunks = [password[i:i+6] for i in range(0, len(password), 6)]
     password = "-".join(chunks)
 
+
 print(password)
 
-    
 
+
+
+char_pool = 0
+for chars in all_lists:
+    char_pool += len(chars)
+
+R_Term = math.log(char_pool, 2)
+L_Term = length
+
+bits = R_Term*L_Term  # bits = logbase2(R)*L -- where R is chariter pool, and L in lengh
+
+stregh = ""
+
+if bits <= 40:
+    stregh = "weak"
+elif bits > 40 and bits <= 80:
+    stregh = "normal"
+elif bits > 80 and bits <= 100:
+    stregh = "stong"
+else:
+    stregh = "very-stong"
+
+
+print(f"Your password is {stregh}, about {round(bits)} bits.")
+
+
+
+
+
+    
