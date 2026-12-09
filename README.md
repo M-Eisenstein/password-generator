@@ -2,6 +2,9 @@
 
 A simple password generator I wrote Python, with a matching web version that runs in the browser.
 
+Try it in your browser: [https://m-eisenstein.github.io/password-generator/](https://m-eisenstein.github.io/password-generator/)
+
+
 You choose the length and which kinds of characters to use. The program builds a random password, with multible layers of randimizing, optionally splits it with dashes, and says roughly how strong it is.
 
 
