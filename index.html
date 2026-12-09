@@ -45,9 +45,9 @@
 </main>
 
 <script>
-// import secrets / random / math  ->  built into the browser (crypto, Math)
+// import secrets / random / math 
 
-// ---- helpers that stand in for Python built-ins ----------------------------
+// helpers that stand in for Python built-ins
 const $ = id => document.getElementById(id);
 const term = $("term"), log = $("log"), line = $("line"), inp = $("inp"), promptEl = $("prompt");
 
@@ -132,17 +132,17 @@ function make_password(length, all_lists, use_dashes) {
   return password;
 }
 
-// ---- the main program ------------------------------------------------------
+//the main program
 async function main() {
   let password = "";
   let char_pool = 0;
 
-  // while True: #length
+ 
   let length;
   while (true) {
     const n = pyInt(await input("How long do you want your password? "));
     if (n !== null && n > 0) { length = n; break; }
-    // a bad answer is ignored and the question is asked again, like your except block
+    // a bad answer is ignored
   }
 
   // Lists used
